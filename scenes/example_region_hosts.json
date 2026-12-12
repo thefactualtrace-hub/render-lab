@@ -1,0 +1,87 @@
+{
+  "id": "example_region_hosts",
+  "type": "map",
+  "theme": "pitch",
+  "camera": [
+    {
+      "t": 0.0,
+      "fit": [
+        [
+          -125,
+          52
+        ],
+        [
+          -68,
+          46
+        ],
+        [
+          -117,
+          30
+        ],
+        [
+          -95,
+          17
+        ]
+      ],
+      "pad": 0.28
+    },
+    {
+      "t": 2.0,
+      "fit": [
+        [
+          -125,
+          52
+        ],
+        [
+          -68,
+          46
+        ],
+        [
+          -117,
+          30
+        ],
+        [
+          -95,
+          17
+        ]
+      ],
+      "pad": 0.2
+    }
+  ],
+  "layers": [
+    {
+      "kind": "region",
+      "names": [
+        "United States of America"
+      ],
+      "start": 0.4
+    },
+    {
+      "kind": "region",
+      "names": [
+        "Canada"
+      ],
+      "start": 1.0,
+      "color": "#5fd0c5"
+    },
+    {
+      "kind": "region",
+      "names": [
+        "Mexico"
+      ],
+      "start": 1.6,
+      "color": "#f2b134"
+    },
+    {
+      "kind": "caption",
+      "text": "World Cup 2026 hosts",
+      "start": 0.3,
+      "at": [
+        0.06,
+        0.9
+      ]
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Boundaries: Natural Earth (public domain). Example scene."
+}

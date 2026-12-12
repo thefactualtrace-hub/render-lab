@@ -1,0 +1,53 @@
+{
+  "id": "example_locator_stadium",
+  "type": "map",
+  "theme": "pitch",
+  "camera": [
+    {
+      "t": 0.0,
+      "center": [
+        10.0,
+        15.0
+      ],
+      "zoom": 0.3
+    },
+    {
+      "t": 1.8,
+      "center": [
+        22.0,
+        -6.0
+      ],
+      "zoom": 2.3
+    },
+    {
+      "t": 3.6,
+      "center": [
+        27.98,
+        -26.23
+      ],
+      "zoom": 4.4
+    }
+  ],
+  "layers": [
+    {
+      "kind": "caption",
+      "text": "Where the final was played",
+      "start": 0.2,
+      "at": [
+        0.06,
+        0.9
+      ]
+    },
+    {
+      "kind": "pin",
+      "at": [
+        27.98,
+        -26.23
+      ],
+      "label": "FNB Stadium, Johannesburg",
+      "start": 3.2
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Boundaries: Natural Earth (public domain). Pin position approximate: verify before use."
+}
