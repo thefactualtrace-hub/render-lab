@@ -1,0 +1,69 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: 'Scene id (file name without .json), or all'
+        default: 'all'
+      quality:
+        description: 'draft or final'
+        default: 'draft'
+  push:
+    paths:
+      - 'scenes/**'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SCENE: ${{ inputs.scene || 'all' }}
+      QUALITY: ${{ inputs.quality || 'draft' }}
+      ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
+    steps:
+      - name: Check inputs and password secret
+        run: |
+          test -n "$ZIP_PASSWORD" || { echo "The ZIP_PASSWORD secret is not set. Add it under Settings > Secrets and variables > Actions. Clips are never published unencrypted."; exit 1; }
+          echo "$SCENE" | grep -Eq '^[A-Za-z0-9_-]+$' || { echo "Scene must be letters, numbers, _ or - only"; exit 1; }
+          echo "$QUALITY" | grep -Eq '^(draft|final)$' || { echo "Quality must be draft or final"; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install ffmpeg and 7-Zip
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg p7zip-full
+
+      - run: npm ci
+
+      - name: Check scene files
+        run: npm run lint
+
+      - name: Render
+        run: |
+          mkdir -p out
+          if [ "$SCENE" = "all" ]; then
+            ls scenes/*.json | xargs -n1 -P4 sh -c 'node engine/render.mjs --scene "$(basename "$0" .json)" --quality "$QUALITY" --stills'
+          else
+            node engine/render.mjs --scene "$SCENE" --quality "$QUALITY" --stills
+          fi
+          ls -la out
+
+      - name: Encrypt results
+        run: |
+          cd out
+          7z a -p"$ZIP_PASSWORD" -mhe=on ../clips.7z *.mp4 stills
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clips
+          path: clips.7z
+          retention-days: 3
+          if-no-files-found: error
