@@ -1,0 +1,1364 @@
+{
+ "about": "Football and major stadiums. status: approximate (about 1 to 3 km) | cross-checked (agrees with an independent list within 1.5 km and sits in its city) | verified (confirmed against a primary source, see source).",
+ "stadiums": [
+  {
+   "id": "fnb-stadium",
+   "name": "FNB Stadium",
+   "aliases": [
+    "Soccer City",
+    "Calabash"
+   ],
+   "city": "Johannesburg",
+   "country": "ZAF",
+   "lat": -26.23472,
+   "lon": 27.98222,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:9km",
+    "mapsam.csv:7.50km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "ellis-park-stadium",
+   "name": "Ellis Park Stadium",
+   "aliases": [
+    "Ellis Park",
+    "Emirates Airline Park"
+   ],
+   "city": "Johannesburg",
+   "country": "ZAF",
+   "lat": -26.1975,
+   "lon": 28.06083,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:5km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "orlando-stadium",
+   "name": "Orlando Stadium",
+   "aliases": [],
+   "city": "Johannesburg",
+   "country": "ZAF",
+   "lat": -26.165,
+   "lon": 27.9944,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:3km"
+   ]
+  },
+  {
+   "id": "loftus-versfeld-stadium",
+   "name": "Loftus Versfeld Stadium",
+   "aliases": [
+    "Loftus Versfeld",
+    "Loftus"
+   ],
+   "city": "Pretoria",
+   "country": "ZAF",
+   "lat": -25.75333,
+   "lon": 28.22278,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:5km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "moses-mabhida-stadium",
+   "name": "Moses Mabhida Stadium",
+   "aliases": [
+    "Moses Mabhida"
+   ],
+   "city": "Durban",
+   "country": "ZAF",
+   "lat": -29.82944,
+   "lon": 31.03028,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:6km",
+    "mapsam.csv:3.17km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "kings-park-stadium",
+   "name": "Kings Park Stadium",
+   "aliases": [
+    "Kings Park",
+    "Hollywoodbets Kings Park",
+    "Absa Stadium"
+   ],
+   "city": "Durban",
+   "country": "ZAF",
+   "lat": -29.826,
+   "lon": 31.031,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:7km",
+    "mapsam.csv:3.55km"
+   ]
+  },
+  {
+   "id": "cape-town-stadium",
+   "name": "Cape Town Stadium",
+   "aliases": [
+    "Green Point Stadium"
+   ],
+   "city": "Cape Town",
+   "country": "ZAF",
+   "lat": -33.90333,
+   "lon": 18.41111,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:3km",
+    "mapsam.csv:2.74km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "dhl-newlands-stadium",
+   "name": "DHL Newlands Stadium",
+   "aliases": [
+    "Newlands"
+   ],
+   "city": "Cape Town",
+   "country": "ZAF",
+   "lat": -33.9704,
+   "lon": 18.4691,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:7km",
+    "mapsam.csv:6.52km"
+   ]
+  },
+  {
+   "id": "nelson-mandela-bay-stadium",
+   "name": "Nelson Mandela Bay Stadium",
+   "aliases": [
+    "Nelson Mandela Bay"
+   ],
+   "city": "Port Elizabeth",
+   "country": "ZAF",
+   "lat": -33.93778,
+   "lon": 25.59889,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:3km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "mbombela-stadium",
+   "name": "Mbombela Stadium",
+   "aliases": [
+    "Mbombela"
+   ],
+   "city": "Mbombela",
+   "country": "ZAF",
+   "lat": -25.46111,
+   "lon": 30.92889,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:5km",
+    "mapsam.csv:4.42km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "peter-mokaba-stadium",
+   "name": "Peter Mokaba Stadium",
+   "aliases": [
+    "Peter Mokaba"
+   ],
+   "city": "Polokwane",
+   "country": "ZAF",
+   "lat": -23.925,
+   "lon": 29.465,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:4km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "royal-bafokeng-stadium",
+   "name": "Royal Bafokeng Stadium",
+   "aliases": [
+    "Royal Bafokeng"
+   ],
+   "city": "Rustenburg",
+   "country": "ZAF",
+   "lat": -25.57861,
+   "lon": 27.16083,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:11km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "free-state-stadium",
+   "name": "Free State Stadium",
+   "aliases": [
+    "Dr Petrus Molemela Stadium"
+   ],
+   "city": "Bloemfontein",
+   "country": "ZAF",
+   "lat": -29.11722,
+   "lon": 26.20889,
+   "status": "verified",
+   "source": "Wikipedia, \"2010 FIFA World Cup\" venue table (coordinates to 5 decimals); also consistent with the 2013 Africa Cup of Nations page",
+   "checks": [
+    "near-city:2km"
+   ],
+   "url": "https://simple.wikipedia.com/wiki/2010_World_Cup"
+  },
+  {
+   "id": "emirates-stadium",
+   "name": "Emirates Stadium",
+   "aliases": [
+    "Ashburton Grove"
+   ],
+   "city": "London",
+   "country": "GBR",
+   "lat": 51.5549,
+   "lon": -0.1084,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km",
+    "jokecamp.csv:0.02km"
+   ]
+  },
+  {
+   "id": "stamford-bridge",
+   "name": "Stamford Bridge",
+   "aliases": [],
+   "city": "London",
+   "country": "GBR",
+   "lat": 51.4817,
+   "lon": -0.191,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km",
+    "jokecamp.csv:0.01km"
+   ]
+  },
+  {
+   "id": "tottenham-hotspur-stadium",
+   "name": "Tottenham Hotspur Stadium",
+   "aliases": [
+    "Spurs Stadium"
+   ],
+   "city": "London",
+   "country": "GBR",
+   "lat": 51.6043,
+   "lon": -0.0664,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:12km"
+   ]
+  },
+  {
+   "id": "london-stadium",
+   "name": "London Stadium",
+   "aliases": [
+    "Olympic Stadium London"
+   ],
+   "city": "London",
+   "country": "GBR",
+   "lat": 51.5387,
+   "lon": -0.0166,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:8km"
+   ]
+  },
+  {
+   "id": "wembley-stadium",
+   "name": "Wembley Stadium",
+   "aliases": [
+    "Wembley"
+   ],
+   "city": "London",
+   "country": "GBR",
+   "lat": 51.556,
+   "lon": -0.2795,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:13km"
+   ]
+  },
+  {
+   "id": "old-trafford",
+   "name": "Old Trafford",
+   "aliases": [],
+   "city": "Manchester",
+   "country": "GBR",
+   "lat": 53.4631,
+   "lon": -2.2913,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km",
+    "jokecamp.csv:0.01km"
+   ]
+  },
+  {
+   "id": "etihad-stadium",
+   "name": "Etihad Stadium",
+   "aliases": [
+    "Etihad",
+    "City of Manchester Stadium"
+   ],
+   "city": "Manchester",
+   "country": "GBR",
+   "lat": 53.4831,
+   "lon": -2.2004,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.01km"
+   ]
+  },
+  {
+   "id": "anfield",
+   "name": "Anfield",
+   "aliases": [],
+   "city": "Liverpool",
+   "country": "GBR",
+   "lat": 53.4308,
+   "lon": -2.9608,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:3km",
+    "jokecamp.csv:0.00km"
+   ]
+  },
+  {
+   "id": "goodison-park",
+   "name": "Goodison Park",
+   "aliases": [
+    "Goodison"
+   ],
+   "city": "Liverpool",
+   "country": "GBR",
+   "lat": 53.4388,
+   "lon": -2.9664,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.01km"
+   ]
+  },
+  {
+   "id": "st-james-park",
+   "name": "St James' Park",
+   "aliases": [
+    "St James Park",
+    "St James' Park Newcastle"
+   ],
+   "city": "Newcastle",
+   "country": "GBR",
+   "lat": 54.9756,
+   "lon": -1.6217,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:3km"
+   ]
+  },
+  {
+   "id": "villa-park",
+   "name": "Villa Park",
+   "aliases": [],
+   "city": "Birmingham",
+   "country": "GBR",
+   "lat": 52.5092,
+   "lon": -1.8847,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.00km"
+   ]
+  },
+  {
+   "id": "elland-road",
+   "name": "Elland Road",
+   "aliases": [],
+   "city": "Leeds",
+   "country": "GBR",
+   "lat": 53.7778,
+   "lon": -1.5721,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km",
+    "jokecamp.csv:0.01km"
+   ]
+  },
+  {
+   "id": "celtic-park",
+   "name": "Celtic Park",
+   "aliases": [
+    "Parkhead"
+   ],
+   "city": "Glasgow",
+   "country": "GBR",
+   "lat": 55.8497,
+   "lon": -4.2057,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.01km"
+   ]
+  },
+  {
+   "id": "ibrox-stadium",
+   "name": "Ibrox Stadium",
+   "aliases": [
+    "Ibrox"
+   ],
+   "city": "Glasgow",
+   "country": "GBR",
+   "lat": 55.8532,
+   "lon": -4.3092,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.00km"
+   ]
+  },
+  {
+   "id": "hampden-park",
+   "name": "Hampden Park",
+   "aliases": [
+    "Hampden"
+   ],
+   "city": "Glasgow",
+   "country": "GBR",
+   "lat": 55.8259,
+   "lon": -4.252,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km"
+   ]
+  },
+  {
+   "id": "santiago-bernabeu",
+   "name": "Santiago Bernabéu",
+   "aliases": [
+    "Bernabeu",
+    "Santiago Bernabeu"
+   ],
+   "city": "Madrid",
+   "country": "ESP",
+   "lat": 40.4531,
+   "lon": -3.6883,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km",
+    "jokecamp.csv:0.01km",
+    "mapsam.csv:4.96km"
+   ]
+  },
+  {
+   "id": "civitas-metropolitano",
+   "name": "Cívitas Metropolitano",
+   "aliases": [
+    "Metropolitano",
+    "Wanda Metropolitano"
+   ],
+   "city": "Madrid",
+   "country": "ESP",
+   "lat": 40.4361,
+   "lon": -3.5994,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:8km"
+   ]
+  },
+  {
+   "id": "camp-nou",
+   "name": "Camp Nou",
+   "aliases": [
+    "Spotify Camp Nou"
+   ],
+   "city": "Barcelona",
+   "country": "ESP",
+   "lat": 41.3809,
+   "lon": 2.1228,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km",
+    "jokecamp.csv:0.00km"
+   ]
+  },
+  {
+   "id": "mestalla",
+   "name": "Mestalla",
+   "aliases": [
+    "Estadio de Mestalla"
+   ],
+   "city": "Valencia",
+   "country": "ESP",
+   "lat": 39.4748,
+   "lon": -0.3583,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.02km"
+   ]
+  },
+  {
+   "id": "ramon-sanchez-pizjuan",
+   "name": "Ramón Sánchez-Pizjuán",
+   "aliases": [
+    "Sanchez Pizjuan",
+    "Sánchez-Pizjuán"
+   ],
+   "city": "Seville",
+   "country": "ESP",
+   "lat": 37.384,
+   "lon": -5.9706,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:2km",
+    "jokecamp.csv:0.01km",
+    "mapsam.csv:0.52km"
+   ]
+  },
+  {
+   "id": "san-mames",
+   "name": "San Mamés",
+   "aliases": [
+    "San Mames"
+   ],
+   "city": "Bilbao",
+   "country": "ESP",
+   "lat": 43.2641,
+   "lon": -2.9494,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:2km",
+    "jokecamp.csv:0.08km",
+    "mapsam.csv:0.93km"
+   ]
+  },
+  {
+   "id": "san-siro",
+   "name": "San Siro",
+   "aliases": [
+    "Giuseppe Meazza",
+    "Stadio Giuseppe Meazza"
+   ],
+   "city": "Milan",
+   "country": "ITA",
+   "lat": 45.4781,
+   "lon": 9.124,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km"
+   ]
+  },
+  {
+   "id": "allianz-stadium-turin",
+   "name": "Allianz Stadium Turin",
+   "aliases": [
+    "Juventus Stadium",
+    "Allianz Stadium"
+   ],
+   "city": "Turin",
+   "country": "ITA",
+   "lat": 45.1096,
+   "lon": 7.6412,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km",
+    "mapsam.csv:6.92km"
+   ]
+  },
+  {
+   "id": "stadio-olimpico",
+   "name": "Stadio Olimpico",
+   "aliases": [
+    "Olimpico Rome"
+   ],
+   "city": "Rome",
+   "country": "ITA",
+   "lat": 41.934,
+   "lon": 12.4547,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km"
+   ]
+  },
+  {
+   "id": "stadio-diego-armando-maradona",
+   "name": "Stadio Diego Armando Maradona",
+   "aliases": [
+    "San Paolo",
+    "Stadio San Paolo"
+   ],
+   "city": "Naples",
+   "country": "ITA",
+   "lat": 40.8279,
+   "lon": 14.193,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "mapsam.csv:4.83km"
+   ]
+  },
+  {
+   "id": "allianz-arena",
+   "name": "Allianz Arena",
+   "aliases": [],
+   "city": "Munich",
+   "country": "DEU",
+   "lat": 48.2188,
+   "lon": 11.6247,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:10km",
+    "jokecamp.csv:0.00km"
+   ]
+  },
+  {
+   "id": "signal-iduna-park",
+   "name": "Signal Iduna Park",
+   "aliases": [
+    "Westfalenstadion"
+   ],
+   "city": "Dortmund",
+   "country": "DEU",
+   "lat": 51.4926,
+   "lon": 7.4519,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "jokecamp.csv:0.01km",
+    "mapsam.csv:2.68km"
+   ]
+  },
+  {
+   "id": "olympiastadion-berlin",
+   "name": "Olympiastadion Berlin",
+   "aliases": [
+    "Berlin Olympic Stadium"
+   ],
+   "city": "Berlin",
+   "country": "DEU",
+   "lat": 52.5147,
+   "lon": 13.2395,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:11km"
+   ]
+  },
+  {
+   "id": "veltins-arena",
+   "name": "Veltins-Arena",
+   "aliases": [
+    "Arena AufSchalke"
+   ],
+   "city": "Essen",
+   "country": "DEU",
+   "lat": 51.5546,
+   "lon": 7.0675,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:12km",
+    "jokecamp.csv:0.01km",
+    "mapsam.csv:4.38km"
+   ]
+  },
+  {
+   "id": "parc-des-princes",
+   "name": "Parc des Princes",
+   "aliases": [],
+   "city": "Paris",
+   "country": "FRA",
+   "lat": 48.8414,
+   "lon": 2.253,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km",
+    "jokecamp.csv:0.00km"
+   ]
+  },
+  {
+   "id": "stade-de-france",
+   "name": "Stade de France",
+   "aliases": [],
+   "city": "Paris",
+   "country": "FRA",
+   "lat": 48.9245,
+   "lon": 2.3601,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:7km",
+    "mapsam.csv:1.15km"
+   ]
+  },
+  {
+   "id": "stade-velodrome",
+   "name": "Stade Vélodrome",
+   "aliases": [
+    "Velodrome",
+    "Orange Vélodrome"
+   ],
+   "city": "Marseille",
+   "country": "FRA",
+   "lat": 43.2699,
+   "lon": 5.3959,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:3km",
+    "jokecamp.csv:0.02km",
+    "mapsam.csv:2.35km"
+   ]
+  },
+  {
+   "id": "groupama-stadium",
+   "name": "Groupama Stadium",
+   "aliases": [
+    "Parc OL"
+   ],
+   "city": "Lyon",
+   "country": "FRA",
+   "lat": 45.7653,
+   "lon": 4.9822,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:12km"
+   ]
+  },
+  {
+   "id": "johan-cruyff-arena",
+   "name": "Johan Cruyff Arena",
+   "aliases": [
+    "Amsterdam Arena"
+   ],
+   "city": "Amsterdam",
+   "country": "NLD",
+   "lat": 52.3143,
+   "lon": 4.9419,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km"
+   ]
+  },
+  {
+   "id": "de-kuip",
+   "name": "De Kuip",
+   "aliases": [
+    "Feijenoord Stadion"
+   ],
+   "city": "Rotterdam",
+   "country": "NLD",
+   "lat": 51.8939,
+   "lon": 4.5231,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km",
+    "mapsam.csv:2.99km"
+   ]
+  },
+  {
+   "id": "king-baudouin-stadium",
+   "name": "King Baudouin Stadium",
+   "aliases": [
+    "Heysel",
+    "Stade Roi Baudouin"
+   ],
+   "city": "Brussels",
+   "country": "BEL",
+   "lat": 50.8957,
+   "lon": 4.3342,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:7km"
+   ]
+  },
+  {
+   "id": "estadio-da-luz",
+   "name": "Estádio da Luz",
+   "aliases": [
+    "Estadio da Luz",
+    "Luz"
+   ],
+   "city": "Lisbon",
+   "country": "PRT",
+   "lat": 38.7527,
+   "lon": -9.1847,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km"
+   ]
+  },
+  {
+   "id": "estadio-jose-alvalade",
+   "name": "Estádio José Alvalade",
+   "aliases": [
+    "Jose Alvalade",
+    "Alvalade"
+   ],
+   "city": "Lisbon",
+   "country": "PRT",
+   "lat": 38.7613,
+   "lon": -9.1609,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:4km"
+   ]
+  },
+  {
+   "id": "estadio-do-dragao",
+   "name": "Estádio do Dragão",
+   "aliases": [
+    "Dragao",
+    "Estadio do Dragao"
+   ],
+   "city": "Porto",
+   "country": "PRT",
+   "lat": 41.1617,
+   "lon": -8.5839,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:3km",
+    "mapsam.csv:2.64km"
+   ]
+  },
+  {
+   "id": "luzhniki-stadium",
+   "name": "Luzhniki Stadium",
+   "aliases": [
+    "Luzhniki"
+   ],
+   "city": "Moscow",
+   "country": "RUS",
+   "lat": 55.7158,
+   "lon": 37.5539,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:6km"
+   ]
+  },
+  {
+   "id": "ataturk-olympic-stadium",
+   "name": "Atatürk Olympic Stadium",
+   "aliases": [
+    "Ataturk Olympic Stadium"
+   ],
+   "city": "Istanbul",
+   "country": "TUR",
+   "lat": 41.0742,
+   "lon": 28.7655,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:21km"
+   ]
+  },
+  {
+   "id": "maracana",
+   "name": "Maracanã",
+   "aliases": [
+    "Maracana",
+    "Estádio do Maracanã"
+   ],
+   "city": "Rio de Janeiro",
+   "country": "BRA",
+   "lat": -22.9122,
+   "lon": -43.2302,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:1km",
+    "mapsam.csv:1.39km"
+   ]
+  },
+  {
+   "id": "morumbi",
+   "name": "Morumbi",
+   "aliases": [
+    "Estádio do Morumbi",
+    "Cicero Pompeu de Toledo"
+   ],
+   "city": "Sao Paulo",
+   "country": "BRA",
+   "lat": -23.6003,
+   "lon": -46.7184,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:11km"
+   ]
+  },
+  {
+   "id": "neo-quimica-arena",
+   "name": "Neo Química Arena",
+   "aliases": [
+    "Neo Quimica Arena",
+    "Arena Corinthians",
+    "Itaquerao"
+   ],
+   "city": "Sao Paulo",
+   "country": "BRA",
+   "lat": -23.5453,
+   "lon": -46.4742,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:16km"
+   ]
+  },
+  {
+   "id": "la-bombonera",
+   "name": "La Bombonera",
+   "aliases": [
+    "Alberto J. Armando",
+    "Bombonera"
+   ],
+   "city": "Buenos Aires",
+   "country": "ARG",
+   "lat": -34.6356,
+   "lon": -58.3647,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km",
+    "mapsam.csv:28.67km"
+   ]
+  },
+  {
+   "id": "estadio-monumental",
+   "name": "Estadio Monumental",
+   "aliases": [
+    "Monumental",
+    "Monumental de Nunez",
+    "River Plate Stadium"
+   ],
+   "city": "Buenos Aires",
+   "country": "ARG",
+   "lat": -34.5453,
+   "lon": -58.4498,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:8km"
+   ]
+  },
+  {
+   "id": "estadio-centenario",
+   "name": "Estadio Centenario",
+   "aliases": [
+    "Centenario"
+   ],
+   "city": "Montevideo",
+   "country": "URY",
+   "lat": -34.8944,
+   "lon": -56.1528,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:5km",
+    "mapsam.csv:4.36km"
+   ]
+  },
+  {
+   "id": "estadio-azteca",
+   "name": "Estadio Azteca",
+   "aliases": [
+    "Azteca",
+    "Estadio Banorte",
+    "Estadio Ciudad de Mexico"
+   ],
+   "city": "Mexico City",
+   "country": "MEX",
+   "lat": 19.3029,
+   "lon": -99.1505,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:16km"
+   ]
+  },
+  {
+   "id": "metlife-stadium",
+   "name": "MetLife Stadium",
+   "aliases": [
+    "MetLife"
+   ],
+   "city": "New York",
+   "country": "USA",
+   "lat": 40.8135,
+   "lon": -74.0745,
+   "status": "cross-checked",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:10km",
+    "mapsam.csv:0.07km"
+   ]
+  },
+  {
+   "id": "sofi-stadium",
+   "name": "SoFi Stadium",
+   "aliases": [
+    "SoFi"
+   ],
+   "city": "Los Angeles",
+   "country": "USA",
+   "lat": 33.9535,
+   "lon": -118.3392,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:15km"
+   ]
+  },
+  {
+   "id": "at-t-stadium",
+   "name": "AT&T Stadium",
+   "aliases": [
+    "AT&T",
+    "Dallas Stadium"
+   ],
+   "city": "Dallas",
+   "country": "USA",
+   "lat": 32.7473,
+   "lon": -97.0945,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:25km"
+   ]
+  },
+  {
+   "id": "mercedes-benz-stadium",
+   "name": "Mercedes-Benz Stadium",
+   "aliases": [],
+   "city": "Atlanta",
+   "country": "USA",
+   "lat": 33.7554,
+   "lon": -84.4009,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:9km"
+   ]
+  },
+  {
+   "id": "hard-rock-stadium",
+   "name": "Hard Rock Stadium",
+   "aliases": [],
+   "city": "Miami",
+   "country": "USA",
+   "lat": 25.958,
+   "lon": -80.2389,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:19km"
+   ]
+  },
+  {
+   "id": "bc-place",
+   "name": "BC Place",
+   "aliases": [],
+   "city": "Vancouver",
+   "country": "CAN",
+   "lat": 49.2768,
+   "lon": -123.1119,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:1km"
+   ]
+  },
+  {
+   "id": "bmo-field",
+   "name": "BMO Field",
+   "aliases": [
+    "Toronto Stadium"
+   ],
+   "city": "Toronto",
+   "country": "CAN",
+   "lat": 43.6332,
+   "lon": -79.4186,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:8km"
+   ]
+  },
+  {
+   "id": "lusail-stadium",
+   "name": "Lusail Stadium",
+   "aliases": [
+    "Lusail Iconic Stadium"
+   ],
+   "city": "Doha",
+   "country": "QAT",
+   "lat": 25.4207,
+   "lon": 51.4906,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:16km"
+   ]
+  },
+  {
+   "id": "al-bayt-stadium",
+   "name": "Al Bayt Stadium",
+   "aliases": [
+    "Al Bayt"
+   ],
+   "city": "Doha",
+   "country": "QAT",
+   "lat": 25.6522,
+   "lon": 51.4875,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:41km"
+   ]
+  },
+  {
+   "id": "khalifa-international-stadium",
+   "name": "Khalifa International Stadium",
+   "aliases": [
+    "Khalifa Stadium"
+   ],
+   "city": "Doha",
+   "country": "QAT",
+   "lat": 25.2638,
+   "lon": 51.4481,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:9km"
+   ]
+  },
+  {
+   "id": "international-stadium-yokohama",
+   "name": "International Stadium Yokohama",
+   "aliases": [
+    "Nissan Stadium",
+    "Yokohama Stadium"
+   ],
+   "city": "Yokohama",
+   "country": "JPN",
+   "lat": 35.51,
+   "lon": 139.6063,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:9km"
+   ]
+  },
+  {
+   "id": "seoul-world-cup-stadium",
+   "name": "Seoul World Cup Stadium",
+   "aliases": [
+    "Sangam"
+   ],
+   "city": "Seoul",
+   "country": "KOR",
+   "lat": 37.5683,
+   "lon": 126.8972,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:9km"
+   ]
+  },
+  {
+   "id": "accor-stadium",
+   "name": "Accor Stadium",
+   "aliases": [
+    "Stadium Australia",
+    "ANZ Stadium"
+   ],
+   "city": "Sydney",
+   "country": "AUS",
+   "lat": -33.847,
+   "lon": 151.063,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:14km"
+   ]
+  },
+  {
+   "id": "melbourne-cricket-ground",
+   "name": "Melbourne Cricket Ground",
+   "aliases": [
+    "MCG"
+   ],
+   "city": "Melbourne",
+   "country": "AUS",
+   "lat": -37.82,
+   "lon": 144.9834,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:1km"
+   ]
+  },
+  {
+   "id": "cairo-international-stadium",
+   "name": "Cairo International Stadium",
+   "aliases": [
+    "Cairo Stadium"
+   ],
+   "city": "Cairo",
+   "country": "EGY",
+   "lat": 30.0699,
+   "lon": 31.3128,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:7km"
+   ]
+  },
+  {
+   "id": "stade-mohammed-v",
+   "name": "Stade Mohammed V",
+   "aliases": [
+    "Mohammed V Stadium",
+    "Complexe Mohammed V"
+   ],
+   "city": "Casablanca",
+   "country": "MAR",
+   "lat": 33.578,
+   "lon": -7.6425,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:3km",
+    "mapsam.csv:2.71km"
+   ]
+  },
+  {
+   "id": "stade-olympique-de-rades",
+   "name": "Stade Olympique de Radès",
+   "aliases": [
+    "Stade de Rades",
+    "Rades"
+   ],
+   "city": "Tunis",
+   "country": "TUN",
+   "lat": 36.7728,
+   "lon": 10.2731,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:9km"
+   ]
+  },
+  {
+   "id": "accra-sports-stadium",
+   "name": "Accra Sports Stadium",
+   "aliases": [
+    "Ohene Djan Stadium"
+   ],
+   "city": "Accra",
+   "country": "GHA",
+   "lat": 5.5483,
+   "lon": -0.2,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:2km",
+    "mapsam.csv:1.86km"
+   ]
+  },
+  {
+   "id": "stade-felix-houphouet-boigny",
+   "name": "Stade Félix Houphouët-Boigny",
+   "aliases": [
+    "Felix Houphouet-Boigny Stadium",
+    "Houphouet-Boigny"
+   ],
+   "city": "Abidjan",
+   "country": "CIV",
+   "lat": 5.3395,
+   "lon": -4.0292,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:2km",
+    "mapsam.csv:3.78km"
+   ]
+  },
+  {
+   "id": "stade-abdoulaye-wade",
+   "name": "Stade Abdoulaye Wade",
+   "aliases": [
+    "Diamniadio Stadium"
+   ],
+   "city": "Dakar",
+   "country": "SEN",
+   "lat": 14.722,
+   "lon": -17.19,
+   "status": "approximate",
+   "source": "curated list; coordinates from recollection, not yet confirmed against a primary source",
+   "checks": [
+    "near-city:31km"
+   ]
+  }
+ ]
+}

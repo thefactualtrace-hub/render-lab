@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { createRequire } from 'module';
 import { feature, mesh } from 'topojson-client';
 const require = createRequire(import.meta.url);
@@ -23,6 +25,33 @@ export const aliases = {
   'Eswatini': 'eSwatini', 'Swaziland': 'eSwatini', 'Equatorial Guinea': 'Eq. Guinea',
   'North Macedonia': 'Macedonia', 'Western Sahara': 'W. Sahara', 'Russia': 'Russia'
 };
+
+// ---- country detail packs (packs/<ISO3>.json, built by tools/make-pack.mjs) ----
+export const PACK_DIR = process.env.RENDER_LAB_PACKS || path.resolve('packs');
+export function availablePacks() {
+  try { return fs.readdirSync(PACK_DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort(); } catch { return []; }
+}
+const packCache = {};
+export function loadPack(code) {
+  if (packCache[code]) return packCache[code];
+  const file = path.join(PACK_DIR, `${code}.json`);
+  if (!fs.existsSync(file)) return null;
+  const topo = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const features = new Map();
+  for (const key of ['units', 'admin1']) if (topo.objects[key]) feature(topo, topo.objects[key]).features.forEach((f) => features.set(f.properties.name, f));
+  const inner = topo.objects.units || topo.objects.admin1;
+  return (packCache[code] = { code, features, internal: mesh(topo, inner, (a, b) => a !== b) });
+}
+
+// Countries first, then sub-national units from loaded packs. "ZAF:Gauteng" forces a pack lookup.
+export function resolveRegion(plate, packs, name) {
+  if (name.includes(':')) {
+    const [code, n] = name.split(':');
+    const pack = packs.find((p) => p.code === code);
+    return pack?.features.get(n) || null;
+  }
+  return resolveCountry(plate, name) || packs.map((p) => p.features.get(name)).find(Boolean) || null;
+}
 
 export function resolveCountry(plate, name) {
   const n = aliases[name] || name;

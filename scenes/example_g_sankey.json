@@ -1,0 +1,20 @@
+{
+  "id": "example_g_sankey",
+  "type": "graphic",
+  "theme": "night",
+  "title": "Where the money went",
+  "subtitle": "Codenames, illustrative figures in millions",
+  "blocks": [
+    { "kind": "sankey", "start": 0.4, "prefix": "£", "suffix": "m", "decimals": 1,
+      "nodes": [
+        { "id": "c", "label": "Club C" },
+        { "id": "a", "label": "Entity A" }, { "id": "b", "label": "Entity B" },
+        { "id": "d", "label": "Entity D" }, { "id": "e", "label": "Entity E" }, { "id": "f", "label": "Entity F" } ],
+      "links": [
+        { "from": "c", "to": "a", "value": 6.0 }, { "from": "c", "to": "b", "value": 4.0 },
+        { "from": "a", "to": "d", "value": 3.5 }, { "from": "a", "to": "e", "value": 1.5 },
+        { "from": "b", "to": "e", "value": 2.5 }, { "from": "b", "to": "f", "value": 1.5 } ] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative flows. Amounts and routes must come from your sources."
+}

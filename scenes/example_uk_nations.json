@@ -1,0 +1,103 @@
+{
+  "id": "example_uk_nations",
+  "type": "map",
+  "theme": "pitch",
+  "detail": [
+    "GBR"
+  ],
+  "camera": [
+    {
+      "t": 0.0,
+      "center": [
+        -3.3,
+        54.2
+      ],
+      "zoom": 4.15
+    }
+  ],
+  "layers": [
+    {
+      "kind": "region",
+      "names": [
+        "England"
+      ],
+      "start": 0.3,
+      "color": "#f4efc9"
+    },
+    {
+      "kind": "region",
+      "names": [
+        "Scotland"
+      ],
+      "start": 0.9,
+      "color": "#5fd0c5"
+    },
+    {
+      "kind": "region",
+      "names": [
+        "Wales"
+      ],
+      "start": 1.5,
+      "color": "#f2b134"
+    },
+    {
+      "kind": "region",
+      "names": [
+        "Northern Ireland"
+      ],
+      "start": 2.1,
+      "color": "#c98bd9"
+    },
+    {
+      "kind": "pin",
+      "at": [
+        -0.12,
+        51.5
+      ],
+      "label": "London",
+      "start": 2.8,
+      "prefer": "right"
+    },
+    {
+      "kind": "pin",
+      "at": [
+        -3.19,
+        55.95
+      ],
+      "label": "Edinburgh",
+      "start": 3.0,
+      "prefer": "right"
+    },
+    {
+      "kind": "pin",
+      "at": [
+        -3.18,
+        51.48
+      ],
+      "label": "Cardiff",
+      "start": 3.2,
+      "prefer": "left"
+    },
+    {
+      "kind": "pin",
+      "at": [
+        -5.93,
+        54.6
+      ],
+      "label": "Belfast",
+      "start": 3.4,
+      "prefer": "left"
+    },
+    {
+      "kind": "caption",
+      "text": "The four home nations",
+      "start": 0.2,
+      "at": [
+        0.06,
+        0.92
+      ]
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Boundaries: Natural Earth (public domain). Example scene."
+}

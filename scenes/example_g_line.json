@@ -1,0 +1,17 @@
+{
+  "id": "example_g_line",
+  "type": "graphic",
+  "theme": "night",
+  "title": "Income against wage bill",
+  "subtitle": "Illustrative figures, millions per season",
+  "blocks": [
+    { "kind": "line", "start": 0.4, "duration": 3.0, "prefix": "£", "suffix": "m", "ymin": 40,
+      "x_ticks": [2018, 2019, 2020, 2021, 2022, 2023],
+      "series": [
+        { "label": "Income", "points": [[2018, 62], [2019, 66], [2020, 58], [2021, 71], [2022, 74], [2023, 79]],
+          "annotations": [ { "x": 2020, "text": "Season halted", "prefer": "below" } ] },
+        { "label": "Wage bill", "points": [[2018, 48], [2019, 55], [2020, 61], [2021, 66], [2022, 72], [2023, 77]] } ] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative data only."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "example_g_document",
+  "type": "graphic",
+  "theme": "night",
+  "blocks": [
+    {
+      "kind": "document",
+      "start": 0.3,
+      "title": "Services agreement (extract)",
+      "lines": [
+        "1.  The Company shall pay the Consultant a fee",
+        "    of EUR 250,000 on signature of this Agreement.",
+        "2.  The Consultant shall not disclose the identity",
+        "    of the Beneficial Owner to any third party.",
+        "3.  This Agreement is governed by the laws of",
+        "    Entity D's registered jurisdiction."
+      ],
+      "highlights": [
+        {
+          "line": 2,
+          "text": "EUR 250,000",
+          "start": 1.8
+        }
+      ],
+      "redact": [
+        {
+          "line": 4,
+          "text": "Beneficial Owner",
+          "start": 3.0
+        }
+      ],
+      "stamp": {
+        "text": "Extract",
+        "start": 4.0,
+        "angle": -8,
+        "at": [
+          0.78,
+          0.86
+        ]
+      },
+      "page_note": "Page 2 of 9"
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Fictional document for illustration."
+}

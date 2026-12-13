@@ -7,13 +7,14 @@ import { spawn } from 'child_process';
 import { createRequire } from 'module';
 import { geoPath } from 'd3-geo';
 import { Resvg } from '@resvg/resvg-js';
-import { themes, quality } from './lib/theme.mjs';
-import { loadPlate } from './lib/geo.mjs';
+import { themes, quality, clamp, easeInOut } from './lib/theme.mjs';
+import { loadPlate, loadPack } from './lib/geo.mjs';
 import { makeCamera } from './lib/camera.mjs';
 import { drawLayer, esc, FONT } from './lib/layers.mjs';
 import { prepare } from './lib/scene.mjs';
+import { drawBlocks } from './lib/blocks.mjs';
 
-const ENGINE_VERSION = '0.1.0';
+const ENGINE_VERSION = '0.6.0';
 const require = createRequire(import.meta.url);
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i < 0 ? def : (args[i + 1]?.startsWith('--') || args[i + 1] === undefined ? true : args[i + 1]); };
@@ -28,28 +29,75 @@ const Q = quality[qName];
 
 const fontDir = path.dirname(require.resolve('@expo-google-fonts/inter/package.json'));
 const fontFiles = ['400Regular', '600SemiBold', '700Bold'].map((w) => path.join(fontDir, w, `Inter_${w}.ttf`)).filter(fs.existsSync);
+const monoDir = path.dirname(require.resolve('@expo-google-fonts/roboto-mono/package.json'));
+for (const w of ['400Regular', '700Bold']) { const f = path.join(monoDir, w, `RobotoMono_${w}.ttf`); if (fs.existsSync(f)) fontFiles.push(f); }
 
-function frameSvg(scene, camera, t, W, H, settled) {
-  const theme = themes[scene.theme], u = W / 1920;
-  const proj = camera.at(t);
-  const plate = loadPlate('50m');
-  const p = geoPath(proj);
-  const ctx = { W, H, u, theme, proj, path: p, plate, rects: [], labels: [], warnings: new Set() };
+function drawState(scene, state, proj, t, W, H, settled) {
+  const theme = themes[scene.theme], u = W / 1920, plate = loadPlate('50m'), p = geoPath(proj);
+  const packs = (scene.detail || []).map(loadPack).filter(Boolean);
+  const ctx = { W, H, u, theme, proj, path: p, plate, packs, rects: [], labels: [], warnings: new Set() };
+  const src = sourceText(scene);
   // reserve the source line so nothing is placed on top of it
-  const src = scene.source_line + (scene.schematic ? '  |  Schematic' : '');
   ctx.rects.push({ x: W - (src.length * 17 * u * 0.56) - 60 * u, y: H - 56 * u, w: src.length * 17 * u * 0.56 + 40 * u, h: 40 * u });
-  const regionP = scene.layers.filter((l) => l.kind === 'region').reduce((m, l) => Math.max(m, Math.min(1, Math.max(0, (t - l.start) / 0.8))), 0);
+  const layers = scene.layers.filter((l) => !state || !l.state || l.state === state);
+  const regionP = layers.filter((l) => l.kind === 'region').reduce((m, l) => Math.max(m, Math.min(1, Math.max(0, (t - l.start) / 0.8))), 0);
   const landFill = regionP > 0 ? mix(theme.land, theme.landDim, regionP) : theme.land;
-  let body = '';
-  body += `<path d="${p(plate.land)}" fill="${landFill}"/>`;
+  let body = `<path d="${p(plate.land)}" fill="${landFill}"/>`;
   body += `<path d="${p(plate.borders)}" fill="none" stroke="${theme.border}" stroke-width="${(1.1 * u).toFixed(2)}"/>`;
-  for (const l of scene.layers) body += drawLayer(l, ctx, t);
+  const da = clamp((proj.zoom - (scene.detail_from_zoom ?? 2.6)) / 1.4);
+  if (da > 0) for (const pk of packs) body += `<path d="${p(pk.internal)}" fill="none" stroke="${theme.border}" stroke-opacity="${(0.9 * da).toFixed(3)}" stroke-width="${(1.0 * u).toFixed(2)}" stroke-linejoin="round"/>`;
+  for (const l of layers) body += drawLayer(l, ctx, t);
+  for (const fn of ctx.labels) body += fn();
+  return { body, warnings: settled ? ctx.warnings : new Set() };
+}
+const sourceText = (scene) => scene.source_line + (scene.schematic ? '  |  Schematic' : '');
+const pill = (x, y, text, theme, u, anchor = 'start') => {
+  const w = text.length * 24 * u * 0.58 + 28 * u, h = 44 * u, rx = anchor === 'end' ? x - w : x;
+  return `<rect x="${rx.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(8 * u).toFixed(1)}" fill="${theme.pill}" fill-opacity="0.88" stroke="${theme.accent}" stroke-opacity="0.7" stroke-width="${(1.5 * u).toFixed(1)}"/>` +
+    `<text x="${(rx + 14 * u).toFixed(1)}" y="${(y + h / 2 + 8.5 * u).toFixed(1)}" font-family="${FONT}" font-weight="600" font-size="${(24 * u).toFixed(1)}" fill="${theme.text}">${esc(text)}</text>`;
+};
+
+function graphicSvg(scene, t, W, H, settled) {
+  const theme = themes[scene.theme], u = W / 1920;
+  const ctx = { W, H, u, theme, rects: [], labels: [], warnings: new Set() };
+  const src = sourceText(scene);
+  ctx.rects.push({ x: W - (src.length * 17 * u * 0.56) - 60 * u, y: H - 56 * u, w: src.length * 17 * u * 0.56 + 40 * u, h: 40 * u });
+  let body = drawBlocks(scene, ctx, t);
   for (const fn of ctx.labels) body += fn();
   body += `<text x="${(W - 36 * u).toFixed(1)}" y="${(H - 30 * u).toFixed(1)}" text-anchor="end" font-family="${FONT}" font-size="${(17 * u).toFixed(1)}" fill="${theme.sub}">${esc(src)}</text>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
     `<defs><radialGradient id="g" cx="50%" cy="50%" r="80%"><stop offset="0" stop-color="${theme.bg0}"/><stop offset="1" stop-color="${theme.bg1}"/></radialGradient></defs>` +
     `<rect width="${W}" height="${H}" fill="url(#g)"/>${body}</svg>`;
   return { svg, warnings: settled ? ctx.warnings : new Set() };
+}
+
+function frameSvg(scene, camera, t, W, H, settled) {
+  const theme = themes[scene.theme], u = W / 1920;
+  const proj = camera.at(t);
+  const warnings = new Set();
+  let body;
+  if (scene.swipe) {
+    const sw = scene.swipe, p = easeInOut(clamp((t - sw.start) / (sw.end - sw.start)));
+    const x = Math.max(0.01, W * p);
+    const b = drawState(scene, 'before', proj, t, W, H, settled), a = drawState(scene, 'after', proj, t, W, H, settled);
+    b.warnings.forEach((m) => warnings.add(m)); a.warnings.forEach((m) => warnings.add(m));
+    body = `<defs><clipPath id="cb"><rect x="${x.toFixed(1)}" y="0" width="${(W - x + 1).toFixed(1)}" height="${H}"/></clipPath><clipPath id="ca"><rect x="0" y="0" width="${x.toFixed(1)}" height="${H}"/></clipPath></defs>` +
+      `<g clip-path="url(#cb)">${b.body}</g><g clip-path="url(#ca)">${a.body}</g>`;
+    if (p > 0.003 && p < 0.997) {
+      body += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke="${theme.text}" stroke-width="${(3 * u).toFixed(1)}"/>` +
+        `<circle cx="${x.toFixed(1)}" cy="${(H / 2).toFixed(1)}" r="${(22 * u).toFixed(1)}" fill="${theme.pill}" stroke="${theme.text}" stroke-width="${(3 * u).toFixed(1)}"/>` +
+        `<path d="M${(x - 9 * u).toFixed(1)} ${(H / 2).toFixed(1)} l${(6 * u).toFixed(1)} ${(-7 * u).toFixed(1)} v${(14 * u).toFixed(1)} z M${(x + 9 * u).toFixed(1)} ${(H / 2).toFixed(1)} l${(-6 * u).toFixed(1)} ${(-7 * u).toFixed(1)} v${(14 * u).toFixed(1)} z" fill="${theme.text}"/>`;
+    }
+    if (sw.labels) body += pill(40 * u, 36 * u, sw.labels[0], theme, u) + pill(W - 40 * u, 36 * u, sw.labels[1], theme, u, 'end');
+  } else {
+    const d = drawState(scene, null, proj, t, W, H, settled); body = d.body; d.warnings.forEach((m) => warnings.add(m));
+  }
+  const src = sourceText(scene);
+  body += `<text x="${(W - 36 * u).toFixed(1)}" y="${(H - 30 * u).toFixed(1)}" text-anchor="end" font-family="${FONT}" font-size="${(17 * u).toFixed(1)}" fill="${theme.sub}">${esc(src)}</text>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+    `<defs><radialGradient id="g" cx="50%" cy="50%" r="80%"><stop offset="0" stop-color="${theme.bg0}"/><stop offset="1" stop-color="${theme.bg1}"/></radialGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="url(#g)"/>${body}</svg>`;
+  return { svg, warnings };
 }
 function mix(a, b, t) {
   const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
@@ -74,7 +122,7 @@ async function renderScene(file) {
   }
   fs.mkdirSync(outDir, { recursive: true });
   const { w: W, h: H, fps } = Q;
-  const camera = makeCamera(scene.camera, W, H);
+  const camera = scene.type === 'map' ? makeCamera(scene.camera, W, H) : null;
   const n = Math.ceil(scene.motion * fps) + 1;
   const hold = scene.hold_seconds;
   const t0 = Date.now();
@@ -86,7 +134,7 @@ async function renderScene(file) {
   const allWarn = new Set();
   for (let i = 0; i < n; i++) {
     const t = Math.min(i / fps, scene.motion);
-    const { svg, warnings: fw } = frameSvg(scene, camera, t, W, H, i === n - 1);
+    const { svg, warnings: fw } = scene.type === 'graphic' ? graphicSvg(scene, t, W, H, i === n - 1) : frameSvg(scene, camera, t, W, H, i === n - 1);
     fw.forEach((x) => allWarn.add(x));
     const png = rasterise(svg, W);
     if (stillAt.has(i)) { fs.mkdirSync(path.join(outDir, 'stills'), { recursive: true }); fs.writeFileSync(path.join(outDir, 'stills', `${scene.id}_${i}.png`), png); }

@@ -1,0 +1,113 @@
+{
+  "id": "example_flow_transfers",
+  "type": "map",
+  "theme": "night",
+  "camera": [
+    {
+      "t": 0.0,
+      "center": [
+        -10.0,
+        15.0
+      ],
+      "zoom": 1.0
+    },
+    {
+      "t": 1.2,
+      "fit": [
+        "flows"
+      ],
+      "pad": 0.32
+    }
+  ],
+  "layers": [
+    {
+      "kind": "flow",
+      "start": 0.8,
+      "stagger": 0.5,
+      "duration": 1.3,
+      "flows": [
+        {
+          "from": [
+            3.38,
+            6.52
+          ],
+          "to": [
+            -0.12,
+            51.5
+          ],
+          "value": 5,
+          "label": "5"
+        },
+        {
+          "from": [
+            -17.44,
+            14.69
+          ],
+          "to": [
+            -0.12,
+            51.5
+          ],
+          "value": 9,
+          "label": "9"
+        },
+        {
+          "from": [
+            -46.63,
+            -23.55
+          ],
+          "to": [
+            -0.12,
+            51.5
+          ],
+          "value": 14,
+          "label": "14"
+        },
+        {
+          "from": [
+            -58.38,
+            -34.6
+          ],
+          "to": [
+            -0.12,
+            51.5
+          ],
+          "value": 7,
+          "label": "7"
+        },
+        {
+          "from": [
+            -3.7,
+            40.42
+          ],
+          "to": [
+            -0.12,
+            51.5
+          ],
+          "value": 3,
+          "label": "3"
+        }
+      ]
+    },
+    {
+      "kind": "pin",
+      "at": [
+        -0.12,
+        51.5
+      ],
+      "label": "London",
+      "start": 0.6,
+      "prefer": "above"
+    },
+    {
+      "kind": "caption",
+      "text": "Illustrative flows (values are made up)",
+      "start": 0.3,
+      "at": [
+        0.06,
+        0.92
+      ]
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative data only. Boundaries: Natural Earth (public domain)."
+}

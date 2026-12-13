@@ -1,0 +1,17 @@
+{
+  "id": "example_city_lookup",
+  "type": "map",
+  "theme": "night",
+  "camera": [
+    { "t": 0.0, "center": "city:Durban", "zoom": 5.0 },
+    { "t": 3.0, "fit": ["city:Durban", "city:London", "city:Madrid"], "pad": 0.25 }
+  ],
+  "layers": [
+    { "kind": "pin", "at": "city:Durban", "label": true, "start": 0.3 },
+    { "kind": "route", "from": "city:Durban", "to": "city:Madrid", "start": 1.0, "end": 3.2 },
+    { "kind": "pin", "at": "city:Madrid", "label": true, "start": 3.0 },
+    { "kind": "pin", "at": "stadium:Santiago Bernabéu", "label": "Bernabéu", "start": 3.3, "prefer": "above" }
+  ],
+  "hold_seconds": 1.5,
+  "source_line": "Cities: Natural Earth (public domain). Stadium position approximate."
+}

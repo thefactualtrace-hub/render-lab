@@ -11,7 +11,7 @@ Your PC only needs a web browser, 7-Zip and your video editor.
 1. Create a free account at github.com.
 2. Create a new repository named `render-lab` and set it to **Public**. Tick "Add a README" so the page is not empty.
 3. Unzip `render-lab.zip` on your PC.
-4. In the repository click **Add file > Upload files**. Drag in everything from the unzipped folder EXCEPT the hidden `.github` folder: `engine`, `scenes`, `recipes`, `package.json`, `package-lock.json`, `README.md`, `.gitignore`. Click **Commit changes**.
+4. In the repository click **Add file > Upload files**. Drag in everything from the unzipped folder EXCEPT the hidden `.github` folder: `data`, `engine`, `packs`, `recipes`, `scenes`, `tools`, `package.json`, `package-lock.json`, `README.md`, `.gitignore`. Click **Commit changes**.
 5. Add the workflow by hand (browsers often skip hidden folders when dragging):
    - **Add file > Create new file**.
    - In the name box type exactly: `.github/workflows/render.yml` (typing the slashes creates the folders).
@@ -35,9 +35,16 @@ If step 8 fails, open the run, click the red step, copy the red text and paste i
 
 Clips are silent picture clips. Add your voiceover and music in your editor.
 
-## Writing a scene
+## Place names instead of coordinates
+Write `"city:Durban"` or `"stadium:Anfield"` wherever a position is needed. `data/STADIUMS.md` lists the stadiums and how far each position can be trusted. See `recipes/place_lookups.md`.
 
-See `recipes/` for the three recipes: `route_draw`, `locator_zoom`, `region_highlight`, and `scenes/` for working examples.
+## Adding a country detail pack
+Packs live in `packs/` (one small `.json` per country). To add one, ask Claude for the country; upload the new file into the `packs` folder like a scene. See `recipes/detail_packs.md`.
+
+## Writing a scene
+Two kinds of scene: `"type": "map"` and `"type": "graphic"`.
+
+See `recipes/` for the six recipes: `route_draw`, `locator_zoom`, `region_highlight`, `flow_arcs`, `network`, `swipe_compare` (plus `detail_packs` and `place_lookups`). For numbers, documents, timelines and ownership charts see `recipes/graphics_cards.md`, and `scenes/` for working examples.
 Rules the checker enforces: every scene needs an `id` and a visible `source_line`; coordinates are `[longitude, latitude]` (longitude first); country names must exist in the dataset.
 
 ## What never goes in this repository

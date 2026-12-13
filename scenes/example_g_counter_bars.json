@@ -1,0 +1,17 @@
+{
+  "id": "example_g_counter_bars",
+  "type": "graphic",
+  "theme": "night",
+  "title": "Payments to the intermediary",
+  "subtitle": "Illustrative figures, not real data",
+  "blocks": [
+    { "kind": "counter", "box": [0, 0.05, 0.42, 0.9], "start": 0.4, "from": 0, "to": 12400000, "prefix": "£",
+      "label": "Total paid over five seasons", "sub": "Sum of the five yearly payments" },
+    { "kind": "bars", "box": [0.48, 0.05, 0.52, 0.9], "start": 1.0, "prefix": "£", "suffix": "m", "decimals": 1, "highlight": "2022/23",
+      "items": [
+        { "label": "2019/20", "value": 1.2 }, { "label": "2020/21", "value": 1.9 },
+        { "label": "2021/22", "value": 2.6 }, { "label": "2022/23", "value": 4.8 }, { "label": "2023/24", "value": 1.9 } ] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative data only. Replace with figures from your source."
+}

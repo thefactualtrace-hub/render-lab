@@ -1,6 +1,6 @@
 import { geoInterpolate } from 'd3-geo';
 import { clamp, easeOut, easeInOut, easeOutBack, lerpHex } from './theme.mjs';
-import { resolveCountry } from './geo.mjs';
+import { resolveRegion } from './geo.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FONT = 'Inter';
@@ -11,6 +11,8 @@ export function layerEnd(l) {
   if (l.kind === 'pin') return l.start + 0.6;
   if (l.kind === 'region') return l.start + 0.8;
   if (l.kind === 'caption') return l.start + 0.6;
+  if (l.kind === 'flow') return l.start + ((l.flows || []).length - 1) * (l.stagger ?? 0.45) + (l.duration || 1.2) + 0.6;
+  if (l.kind === 'network') return l.start + (l.nodes || []).length * (l.stagger ?? 0.25) + (l.links || []).length * 0.2 + 0.7;
   return 0;
 }
 
@@ -37,12 +39,28 @@ function label(ctx, x, y, text, { size = 28, prefer = 'right', alpha = 1, gap = 
     `<text x="${(rx + 15 * u).toFixed(1)}" y="${(ry + h / 2 + s * 0.35).toFixed(1)}" font-family="${FONT}" font-weight="600" font-size="${s.toFixed(1)}" fill="${t.text}">${esc(text)}</text></g>`;
 }
 
+
+// Screen-space curved arc between two projected points; bulges upward on screen.
+function bez(p0, p1, bulge) {
+  const dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1;
+  let nx = -dy / d, ny = dx / d; if (ny > 0) { nx = -nx; ny = -ny; }
+  const c = [(p0[0] + p1[0]) / 2 + nx * bulge * d, (p0[1] + p1[1]) / 2 + ny * bulge * d];
+  return (f) => { const a = (1 - f) * (1 - f), b = 2 * (1 - f) * f, e = f * f;
+    return [a * p0[0] + b * c[0] + e * p1[0], a * p0[1] + b * c[1] + e * p1[1]]; };
+}
+const polyline = (fn, upto, n = 64) => {
+  const last = Math.max(2, Math.floor(n * upto)); const pts = [];
+  for (let i = 0; i <= last; i++) pts.push(fn(i / n));
+  return pts;
+};
+const pathOf = (pts) => 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L');
+
 const drawers = {
   region(l, ctx, t) {
     const p = easeOut(clamp((t - l.start) / 0.8));
     let out = '';
     for (const name of l.names) {
-      const f = resolveCountry(ctx.plate, name);
+      const f = resolveRegion(ctx.plate, ctx.packs, name);
       if (!f) continue;
       const d = ctx.path(f);
       if (d) out += `<path d="${d}" fill="${l.color || ctx.theme.accent}" fill-opacity="${(0.62 * p).toFixed(3)}" stroke="${l.color || ctx.theme.accent}" stroke-width="${(2 * ctx.u).toFixed(1)}" stroke-opacity="${p.toFixed(3)}"/>`;
@@ -93,6 +111,57 @@ const drawers = {
     return ring + dot;
   },
 
+
+  flow(l, ctx, t) {
+    const u = ctx.u, dur = l.duration || 1.2, stag = l.stagger ?? 0.45;
+    const max = Math.max(...l.flows.map((f) => f.value || 1));
+    let out = '';
+    l.flows.forEach((f, i) => {
+      const s = l.start + i * stag, raw = clamp((t - s) / dur);
+      if (raw <= 0) return;
+      const p0 = ctx.proj(f.from), p1 = ctx.proj(f.to), fn = bez(p0, p1, l.bulge ?? 0.18);
+      const w = (2.5 + 7.5 * Math.sqrt((f.value || 1) / max)) * u;
+      const col = f.color || l.color || ctx.theme.accent, p = easeInOut(raw);
+      const d = pathOf(polyline(fn, p));
+      out += `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="0.22" stroke-width="${(w * 2.6).toFixed(1)}" stroke-linecap="round"/>` +
+             `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
+      out += `<circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="${(w * 0.9 + 3 * u).toFixed(1)}" fill="${col}" stroke="${ctx.theme.pill}" stroke-width="${(1.5 * u).toFixed(1)}"/>`;
+      if (raw < 1) { const h = fn(p); out += `<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${(w * 0.8).toFixed(1)}" fill="#ffffff"/>`; }
+      else {
+        for (let k = 0; k < 2; k++) { const ph = (((t - s - dur) * 0.45) + k / 2) % 1, q = fn(ph);
+          out += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(w * 0.55).toFixed(1)}" fill="#ffffff" fill-opacity="0.9"/>`; }
+        if (f.label) { const m = fn(0.5), a = easeOut(clamp((t - s - dur) / 0.4));
+          ctx.labels.push(() => label(ctx, m[0], m[1], f.label, { size: 24, prefer: 'above', alpha: a, gap: 10 })); }
+      }
+    });
+    return out;
+  },
+
+  network(l, ctx, t) {
+    const u = ctx.u, step = l.stagger ?? 0.25, nodes = l.nodes, linkStart = l.start + nodes.length * step;
+    const idx = new Map(nodes.map((n) => [n.id, n]));
+    let out = '';
+    (l.links || []).forEach((k, i) => {
+      const raw = clamp((t - (linkStart + i * 0.2)) / 0.6);
+      if (raw <= 0) return;
+      const a = idx.get(k.a), b = idx.get(k.b);
+      const fn = bez(ctx.proj(a.at), ctx.proj(b.at), 0.1), d = pathOf(polyline(fn, easeInOut(raw)));
+      out += `<path d="${d}" fill="none" stroke="${l.color || ctx.theme.accent2}" stroke-opacity="0.9" stroke-width="${(2.6 * u).toFixed(1)}" stroke-linecap="round"/>`;
+    });
+    nodes.forEach((n, i) => {
+      const raw = clamp((t - (l.start + i * step)) / 0.5);
+      if (raw <= 0) return;
+      const [x, y] = ctx.proj(n.at);
+      const col = n.hub ? ctx.theme.accent : (l.color || ctx.theme.accent2);
+      const r = Math.max(0.01, (n.hub ? 14 : 9) * u * easeOutBack(raw));
+      if (n.hub) { const ph = ((t - l.start) * 0.7) % 1;
+        out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + ph * 34 * u).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${(2 * u).toFixed(1)}" stroke-opacity="${(0.7 * (1 - ph)).toFixed(3)}"/>`; }
+      out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" stroke="${ctx.theme.pill}" stroke-width="${(2 * u).toFixed(1)}"/>`;
+      if (n.label) ctx.labels.push(() => label(ctx, x, y, n.label, { size: 28, prefer: n.prefer || 'right', alpha: easeOut(raw) }));
+    });
+    return out;
+  },
+
   caption(l, ctx, t) {
     const raw = clamp((t - l.start) / 0.6);
     if (raw <= 0) return '';
@@ -108,4 +177,4 @@ export function drawLayer(l, ctx, t) {
   return drawers[l.kind](l, ctx, t);
 }
 
-export { lerpHex, esc, FONT };
+export { lerpHex, esc, FONT, label };

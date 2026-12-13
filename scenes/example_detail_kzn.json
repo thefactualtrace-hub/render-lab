@@ -1,0 +1,56 @@
+{
+  "id": "example_detail_kzn",
+  "type": "map",
+  "theme": "night",
+  "detail": [
+    "ZAF"
+  ],
+  "camera": [
+    {
+      "t": 0.0,
+      "center": [
+        20.0,
+        -5.0
+      ],
+      "zoom": 1.6
+    },
+    {
+      "t": 2.6,
+      "center": [
+        26.0,
+        -29.0
+      ],
+      "zoom": 4.7
+    }
+  ],
+  "layers": [
+    {
+      "kind": "region",
+      "names": [
+        "KwaZulu-Natal"
+      ],
+      "start": 2.0
+    },
+    {
+      "kind": "pin",
+      "at": [
+        31.02,
+        -29.86
+      ],
+      "label": "Durban",
+      "start": 2.8,
+      "prefer": "right"
+    },
+    {
+      "kind": "caption",
+      "text": "KwaZulu-Natal",
+      "start": 2.2,
+      "at": [
+        0.06,
+        0.92
+      ]
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Boundaries: Natural Earth (public domain). Example scene."
+}

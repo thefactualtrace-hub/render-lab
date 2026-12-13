@@ -1,0 +1,21 @@
+{
+  "id": "example_g_tree",
+  "type": "graphic",
+  "theme": "night",
+  "title": "Who owns the club",
+  "subtitle": "Codenames, illustrative percentages",
+  "blocks": [
+    { "kind": "tree", "start": 0.4,
+      "nodes": [
+        { "id": "a", "label": "Entity A", "sub": "Holding company" },
+        { "id": "b", "label": "Entity B", "sub": "Investment fund" },
+        { "id": "c", "label": "Entity C", "sub": "Parent company" },
+        { "id": "d", "label": "Entity D", "sub": "Football club" },
+        { "id": "e", "label": "Entity E", "sub": "Stadium company" } ],
+      "edges": [
+        { "from": "a", "to": "c", "pct": "60%" }, { "from": "b", "to": "c", "pct": "40%" },
+        { "from": "c", "to": "d", "pct": "100%" }, { "from": "c", "to": "e", "pct": "75%" } ] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative ownership chart. Percentages must come from filings."
+}

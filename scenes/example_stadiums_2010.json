@@ -1,0 +1,25 @@
+{
+  "id": "example_stadiums_2010",
+  "type": "map",
+  "theme": "pitch",
+  "detail": ["ZAF"],
+  "camera": [
+    { "t": 0.0, "center": "city:Johannesburg", "zoom": 3.0 },
+    { "t": 1.6, "fit": ["stadium:Cape Town Stadium", "stadium:Moses Mabhida Stadium", "stadium:Peter Mokaba Stadium", "stadium:Nelson Mandela Bay Stadium"], "pad": 0.2 }
+  ],
+  "layers": [
+    { "kind": "network", "start": 0.6, "stagger": 0.3,
+      "nodes": [
+        { "id": "jhb", "at": "stadium:FNB Stadium", "label": "FNB Stadium", "hub": true, "prefer": "left" },
+        { "id": "pta", "at": "stadium:Loftus Versfeld Stadium", "label": "Loftus Versfeld", "prefer": "above" },
+        { "id": "dbn", "at": "stadium:Moses Mabhida Stadium", "label": "Moses Mabhida", "prefer": "right" },
+        { "id": "cpt", "at": "stadium:Cape Town Stadium", "label": "Cape Town Stadium", "prefer": "left" },
+        { "id": "plk", "at": "stadium:Peter Mokaba Stadium", "label": "Peter Mokaba", "prefer": "right" },
+        { "id": "nmb", "at": "stadium:Nelson Mandela Bay Stadium", "label": "Nelson Mandela Bay", "prefer": "below" }
+      ],
+      "links": [ { "a": "jhb", "b": "pta" }, { "a": "jhb", "b": "dbn" }, { "a": "jhb", "b": "cpt" }, { "a": "jhb", "b": "plk" }, { "a": "jhb", "b": "nmb" } ] },
+    { "kind": "caption", "text": "2010 World Cup venues", "start": 0.3, "at": [0.06, 0.92] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Venue positions: Wikipedia (2010 FIFA World Cup). Boundaries: Natural Earth (public domain)."
+}

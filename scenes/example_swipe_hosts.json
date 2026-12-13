@@ -1,0 +1,55 @@
+{
+  "id": "example_swipe_hosts",
+  "type": "map",
+  "theme": "pitch",
+  "camera": [
+    {
+      "t": 0.0,
+      "center": [
+        5.0,
+        30.0
+      ],
+      "zoom": 0.25
+    }
+  ],
+  "swipe": {
+    "start": 1.0,
+    "end": 3.4,
+    "labels": [
+      "2018",
+      "2026"
+    ]
+  },
+  "layers": [
+    {
+      "kind": "region",
+      "state": "before",
+      "names": [
+        "Russia"
+      ],
+      "start": 0.0,
+      "color": "#f2b134"
+    },
+    {
+      "kind": "region",
+      "state": "after",
+      "names": [
+        "United States of America",
+        "Canada",
+        "Mexico"
+      ],
+      "start": 0.0
+    },
+    {
+      "kind": "caption",
+      "text": "World Cup hosts, then and now",
+      "start": 0.2,
+      "at": [
+        0.06,
+        0.92
+      ]
+    }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Boundaries: Natural Earth (public domain). Example scene."
+}

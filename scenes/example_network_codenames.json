@@ -1,0 +1,22 @@
+{
+  "id": "example_network_codenames",
+  "type": "map",
+  "theme": "night",
+  "camera": [
+    { "t": 0.0, "center": [20.0, 25.0], "zoom": 1.2 },
+    { "t": 1.4, "fit": ["nodes"], "pad": 0.22 }
+  ],
+  "layers": [
+    { "kind": "network", "start": 0.8, "stagger": 0.35,
+      "nodes": [
+        { "id": "a", "at": [55.27, 25.2],  "label": "Entity A" },
+        { "id": "b", "at": [14.51, 35.9],  "label": "Entity B", "hub": true },
+        { "id": "c", "at": [-0.12, 51.5],  "label": "Entity C", "prefer": "above" },
+        { "id": "d", "at": [8.52, 47.17],  "label": "Entity D", "prefer": "above" },
+        { "id": "e", "at": [31.02, -29.86], "label": "Entity E" }
+      ],
+      "links": [ { "a": "b", "b": "a" }, { "a": "b", "b": "c" }, { "a": "b", "b": "d" }, { "a": "b", "b": "e" }, { "a": "c", "b": "d" } ] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative network, codenames only. Boundaries: Natural Earth (public domain)."
+}

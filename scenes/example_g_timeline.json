@@ -1,0 +1,18 @@
+{
+  "id": "example_g_timeline",
+  "type": "graphic",
+  "theme": "pitch",
+  "title": "How the deal unfolded",
+  "subtitle": "Codenames, illustrative dates",
+  "blocks": [
+    { "kind": "timeline", "start": 0.4, "stagger": 0.7,
+      "events": [
+        { "date": "March 2019", "title": "Entity A buys a stake", "note": "Filed with the registry" },
+        { "date": "June 2019", "title": "Agreement signed with Entity B" },
+        { "date": "January 2020", "title": "First payment made", "note": "Amount shown in the filing" },
+        { "date": "August 2021", "title": "Entity C joins as a shareholder" },
+        { "date": "May 2023", "title": "Accounts published" } ] }
+  ],
+  "hold_seconds": 2,
+  "source_line": "Illustrative. Dates must come from your sources."
+}
