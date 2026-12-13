@@ -31,9 +31,9 @@ jobs:
           echo "$SCENE" | grep -Eq '^[A-Za-z0-9_-]+$' || { echo "Scene must be letters, numbers, _ or - only"; exit 1; }
           echo "$QUALITY" | grep -Eq '^(draft|final)$' || { echo "Quality must be draft or final"; exit 1; }
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -61,7 +61,7 @@ jobs:
           cd out
           7z a -p"$ZIP_PASSWORD" -mhe=on ../clips.7z *.mp4 stills
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: clips
           path: clips.7z
