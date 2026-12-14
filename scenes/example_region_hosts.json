@@ -62,7 +62,7 @@
         "Canada"
       ],
       "start": 1.0,
-      "color": "#5fd0c5"
+      "color": "accent2"
     },
     {
       "kind": "region",
@@ -70,7 +70,7 @@
         "Mexico"
       ],
       "start": 1.6,
-      "color": "#f2b134"
+      "color": "accent3"
     },
     {
       "kind": "caption",

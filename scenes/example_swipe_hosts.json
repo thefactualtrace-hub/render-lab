@@ -28,7 +28,7 @@
         "Russia"
       ],
       "start": 0.0,
-      "color": "#f2b134"
+      "color": "accent"
     },
     {
       "kind": "region",

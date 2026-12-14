@@ -1,5 +1,5 @@
 import { geoInterpolate } from 'd3-geo';
-import { clamp, easeOut, easeInOut, easeOutBack, lerpHex } from './theme.mjs';
+import { clamp, easeOut, easeInOut, easeOutBack, lerpHex, tc } from './theme.mjs';
 import { resolveRegion } from './geo.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -63,7 +63,7 @@ const drawers = {
       const f = resolveRegion(ctx.plate, ctx.packs, name);
       if (!f) continue;
       const d = ctx.path(f);
-      if (d) out += `<path d="${d}" fill="${l.color || ctx.theme.accent}" fill-opacity="${(0.62 * p).toFixed(3)}" stroke="${l.color || ctx.theme.accent}" stroke-width="${(2 * ctx.u).toFixed(1)}" stroke-opacity="${p.toFixed(3)}"/>`;
+      if (d) out += `<path d="${d}" fill="${tc(ctx.theme, l.color) || ctx.theme.accent}" fill-opacity="${(0.62 * p).toFixed(3)}" stroke="${tc(ctx.theme, l.color) || ctx.theme.accent}" stroke-width="${(2 * ctx.u).toFixed(1)}" stroke-opacity="${p.toFixed(3)}"/>`;
     }
     return out;
   },
@@ -90,7 +90,7 @@ const drawers = {
       d += (!pen || broke ? 'M' : 'L') + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' ';
       pen = true;
     }
-    const col = l.color || ctx.theme.accent, w = (l.width || 4) * ctx.u;
+    const col = tc(ctx.theme, l.color) || ctx.theme.accent, w = (l.width || 4) * ctx.u;
     const head = pts[pts.length - 1];
     return `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="0.22" stroke-width="${(w * 3).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>` +
@@ -102,7 +102,7 @@ const drawers = {
     if (raw <= 0) return '';
     const [x, y] = ctx.proj(l.at);
     if (x < -50 || y < -50 || x > ctx.W + 50 || y > ctx.H + 50) return '';
-    const u = ctx.u, col = l.color || ctx.theme.accent;
+    const u = ctx.u, col = tc(ctx.theme, l.color) || ctx.theme.accent;
     const r = Math.max(0.01, 10 * u * easeOutBack(raw));
     const ph = ((t - l.start) * 0.8) % 1;
     const ring = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + ph * 30 * u).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${(2 * u).toFixed(1)}" stroke-opacity="${(0.75 * (1 - ph)).toFixed(3)}"/>`;
@@ -121,7 +121,7 @@ const drawers = {
       if (raw <= 0) return;
       const p0 = ctx.proj(f.from), p1 = ctx.proj(f.to), fn = bez(p0, p1, l.bulge ?? 0.18);
       const w = (2.5 + 7.5 * Math.sqrt((f.value || 1) / max)) * u;
-      const col = f.color || l.color || ctx.theme.accent, p = easeInOut(raw);
+      const col = tc(ctx.theme, f.color || l.color) || ctx.theme.accent, p = easeInOut(raw);
       const d = pathOf(polyline(fn, p));
       out += `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="0.22" stroke-width="${(w * 2.6).toFixed(1)}" stroke-linecap="round"/>` +
              `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
@@ -146,13 +146,13 @@ const drawers = {
       if (raw <= 0) return;
       const a = idx.get(k.a), b = idx.get(k.b);
       const fn = bez(ctx.proj(a.at), ctx.proj(b.at), 0.1), d = pathOf(polyline(fn, easeInOut(raw)));
-      out += `<path d="${d}" fill="none" stroke="${l.color || ctx.theme.accent2}" stroke-opacity="0.9" stroke-width="${(2.6 * u).toFixed(1)}" stroke-linecap="round"/>`;
+      out += `<path d="${d}" fill="none" stroke="${tc(ctx.theme, l.color) || ctx.theme.accent2}" stroke-opacity="0.9" stroke-width="${(2.6 * u).toFixed(1)}" stroke-linecap="round"/>`;
     });
     nodes.forEach((n, i) => {
       const raw = clamp((t - (l.start + i * step)) / 0.5);
       if (raw <= 0) return;
       const [x, y] = ctx.proj(n.at);
-      const col = n.hub ? ctx.theme.accent : (l.color || ctx.theme.accent2);
+      const col = n.hub ? ctx.theme.accent : (tc(ctx.theme, l.color) || ctx.theme.accent2);
       const r = Math.max(0.01, (n.hub ? 14 : 9) * u * easeOutBack(raw));
       if (n.hub) { const ph = ((t - l.start) * 0.7) % 1;
         out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r + ph * 34 * u).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${(2 * u).toFixed(1)}" stroke-opacity="${(0.7 * (1 - ph)).toFixed(3)}"/>`; }
@@ -165,11 +165,11 @@ const drawers = {
   caption(l, ctx, t) {
     const raw = clamp((t - l.start) / 0.6);
     if (raw <= 0) return '';
-    const u = ctx.u, a = easeOut(raw), s = (l.size || 40) * u;
+    const u = ctx.u, a = easeOut(raw), T = ctx.theme.title || { family: FONT, weight: 600, style: 'normal', caps: false, size: 1, spacing: 0 }, s = (l.size || 40) * u * T.size;
     const x = (l.at?.[0] ?? 0.06) * ctx.W, y = (l.at?.[1] ?? 0.9) * ctx.H;
     ctx.rects.push({ x, y: y - s, w: l.text.length * s * 0.56, h: s * 1.4 });
     return `<g opacity="${a.toFixed(3)}"><rect x="${x.toFixed(1)}" y="${(y - s * 1.05).toFixed(1)}" width="${(6 * u).toFixed(1)}" height="${(s * 1.35).toFixed(1)}" fill="${ctx.theme.accent}"/>` +
-      `<text x="${(x + 20 * u).toFixed(1)}" y="${y.toFixed(1)}" font-family="${FONT}" font-weight="600" font-size="${s.toFixed(1)}" fill="${ctx.theme.text}">${esc(l.text)}</text></g>`;
+      `<text x="${(x + 20 * u).toFixed(1)}" y="${y.toFixed(1)}" font-family="${T.family}" font-weight="${T.weight}" font-style="${T.style}" letter-spacing="${(T.spacing * u).toFixed(1)}" font-size="${s.toFixed(1)}" fill="${ctx.theme.text}">${esc(T.caps ? l.text.toUpperCase() : l.text)}</text></g>`;
   }
 };
 

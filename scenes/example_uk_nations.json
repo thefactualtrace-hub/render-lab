@@ -22,7 +22,7 @@
         "England"
       ],
       "start": 0.3,
-      "color": "#f4efc9"
+      "color": "accent"
     },
     {
       "kind": "region",
@@ -30,7 +30,7 @@
         "Scotland"
       ],
       "start": 0.9,
-      "color": "#5fd0c5"
+      "color": "accent2"
     },
     {
       "kind": "region",
@@ -38,7 +38,7 @@
         "Wales"
       ],
       "start": 1.5,
-      "color": "#f2b134"
+      "color": "accent3"
     },
     {
       "kind": "region",
@@ -46,7 +46,7 @@
         "Northern Ireland"
       ],
       "start": 2.1,
-      "color": "#c98bd9"
+      "color": "text"
     },
     {
       "kind": "pin",

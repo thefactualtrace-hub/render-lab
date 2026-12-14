@@ -1,5 +1,5 @@
 // Graphic scenes: data and evidence cards drawn as SVG. Blocks are placed in a box (fractions of the content area).
-import { clamp, easeOut, easeInOut, easeOutBack } from './theme.mjs';
+import { clamp, easeOut, easeInOut, easeOutBack, tc } from './theme.mjs';
 import { label, esc, FONT } from './layers.mjs';
 
 const MONO = 'Roboto Mono';
@@ -19,8 +19,8 @@ function wrap(text, maxChars) {
   for (const w of words) { if ((cur + ' ' + w).trim().length > maxChars && cur) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
   if (cur) lines.push(cur); return lines;
 }
-const tx = (x, y, s, { size = 28, weight = 600, fill = '#fff', anchor = 'start', family = FONT, opacity = 1 } = {}) =>
-  `<text${family === MONO ? ' xml:space="preserve"' : ''} x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${family}" font-weight="${weight}" font-size="${size.toFixed(1)}" fill="${fill}" text-anchor="${anchor}"${opacity < 1 ? ` opacity="${opacity.toFixed(3)}"` : ''}>${esc(s)}</text>`;
+const tx = (x, y, s, { size = 28, weight = 600, fill = '#fff', anchor = 'start', family = FONT, opacity = 1, style, spacing } = {}) =>
+  `<text${family === MONO ? ' xml:space="preserve"' : ''}${style ? ` font-style="${style}"` : ''}${spacing ? ` letter-spacing="${spacing.toFixed(1)}"` : ''} x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${family}" font-weight="${weight}" font-size="${size.toFixed(1)}" fill="${fill}" text-anchor="${anchor}"${opacity < 1 ? ` opacity="${opacity.toFixed(3)}"` : ''}>${esc(s)}</text>`;
 const niceStep = (raw) => { const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 const pillSvg = (x, y, text, th, u, size = 22, col) => {
@@ -141,7 +141,7 @@ D.bars = (b, c, ctx, t) => {
   b.items.forEach((it, i) => {
     const raw = clamp((t - (b.start + i * (b.stagger ?? 0.25))) / (b.duration || 0.9)); if (raw <= 0) return;
     const p = easeOut(raw), cy = c.y + rowH * (i + 0.5), w = maxW * (it.value / max) * p;
-    const col = it.color || (b.highlight === it.label ? th.accent : th.accent2);
+    const col = tc(th, it.color) || (b.highlight === it.label ? th.accent : th.accent2);
     o += tx(x0 - 18 * u, cy + size * 0.35, it.label, { size, fill: th.text, anchor: 'end', opacity: clamp(raw * 3) });
     o += `<rect x="${x0.toFixed(1)}" y="${(cy - barH / 2).toFixed(1)}" width="${Math.max(0.1, w).toFixed(1)}" height="${barH.toFixed(1)}" rx="${(6 * u).toFixed(1)}" fill="${col}"/>`;
     o += tx(x0 + w + 14 * u, cy + size * 0.35, fmt(raw >= 1 ? it.value : it.value * p, b), { size, weight: 700, fill: th.text, opacity: clamp(raw * 2) });
@@ -172,7 +172,7 @@ D.line = (b, c, ctx, t) => {
     o += tx(px, py + ph + 84 * u, `Vertical axis starts at ${fmt(ymin, fo)}, not zero`, { size: 21 * u, weight: 400, fill: th.accent });
   }
   const p = easeInOut(clamp((t - b.start) / (b.duration || 2.5))), xc = xmin + (xmax - xmin) * p;
-  const cols = [th.accent, th.accent2, '#c98bd9', '#7fb3ff'];
+  const cols = [th.accent, th.accent2, th.accent3, th.text];
   b.series.forEach((s, si) => {
     const pts = [...s.points].sort((a, z) => a[0] - z[0]), vis = [];
     for (let i = 0; i < pts.length; i++) {
@@ -180,7 +180,7 @@ D.line = (b, c, ctx, t) => {
       else { if (i > 0 && pts[i - 1][0] < xc) { const f = (xc - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); vis.push([xc, pts[i - 1][1] + f * (pts[i][1] - pts[i - 1][1])]); } break; }
     }
     if (vis.length < 2) return;
-    const col = s.color || cols[si % cols.length], d = 'M' + vis.map((q) => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join(' L');
+    const col = tc(th, s.color) || cols[si % cols.length], d = 'M' + vis.map((q) => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join(' L');
     o += `<path d="${d}" fill="none" stroke="${col}" stroke-opacity="0.2" stroke-width="${(14 * u).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${(5 * u).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const e = vis[vis.length - 1];
     o += `<circle cx="${X(e[0]).toFixed(1)}" cy="${Y(e[1]).toFixed(1)}" r="${(8 * u).toFixed(1)}" fill="${col}" stroke="${th.pill}" stroke-width="${(2 * u).toFixed(1)}"/>`;
@@ -254,7 +254,7 @@ D.entities = (b, c, ctx, t) => {
   b.cards.forEach((cd, i) => {
     const raw = clamp((t - (b.start + i * (b.stagger ?? 0.3))) / 0.5); if (raw <= 0) return;
     const a = easeOut(raw), x = x0 + i * (cw + gap), s = 0.92 + 0.08 * easeOutBack(raw), cx = x + cw / 2, cy = y0 + ch / 2;
-    const nl = wrap(cd.name, Math.floor((cw - 48 * u) / (40 * u * 0.56))), col = cd.color || th.accent;
+    const nl = wrap(cd.name, Math.floor((cw - 48 * u) / (40 * u * 0.56))), col = tc(th, cd.color) || th.accent;
     o += `<g opacity="${a.toFixed(3)}" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s.toFixed(3)}) translate(${(-cx).toFixed(1)} ${(-cy).toFixed(1)})">` +
       `<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="${(16 * u).toFixed(1)}" fill="${th.pill}" fill-opacity="0.92" stroke="${col}" stroke-opacity="0.6" stroke-width="${(2 * u).toFixed(1)}"/>` +
       `<circle cx="${(x + 24 * u + 44 * u).toFixed(1)}" cy="${(y0 + 24 * u + 44 * u).toFixed(1)}" r="${(44 * u).toFixed(1)}" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="${(3 * u).toFixed(1)}"/>` +
@@ -291,7 +291,7 @@ D.tree = (b, c, ctx, t) => {
   });
   b.nodes.forEach((n) => {
     const raw = clamp((t - start(n)) / 0.45); if (raw <= 0) return; const q = pos.get(n.id), a = easeOut(raw), s = 0.9 + 0.1 * easeOutBack(raw), cy = q.y + q.h / 2;
-    const root = q.d === 0, col = n.color || (root ? th.accent : th.accent2), ll = wrap(n.label, Math.floor((q.w - 28 * u) / (30 * u * 0.56)));
+    const root = q.d === 0, col = tc(th, n.color) || (root ? th.accent : th.accent2), ll = wrap(n.label, Math.floor((q.w - 28 * u) / (30 * u * 0.56)));
     o += `<g opacity="${a.toFixed(3)}" transform="translate(${q.cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s.toFixed(3)}) translate(${(-q.cx).toFixed(1)} ${(-cy).toFixed(1)})">` +
       `<rect x="${(q.cx - q.w / 2).toFixed(1)}" y="${q.y.toFixed(1)}" width="${q.w.toFixed(1)}" height="${q.h.toFixed(1)}" rx="${(12 * u).toFixed(1)}" fill="${th.pill}" fill-opacity="0.94" stroke="${col}" stroke-width="${(root ? 3.5 : 2.5) * u}"/>`;
     const lines = ll.slice(0, 2), total = lines.length * 34 * u + (n.sub ? 28 * u : 0), top = cy - total / 2;
@@ -325,12 +325,12 @@ D.sankey = (b, c, ctx, t) => {
   const links = b.links.map((l, i) => ({ ...l, i, s: by.get(l.from), d: by.get(l.to), w: l.value * k }));
   [...links].sort((p, q) => mid(p.d) - mid(q.d) || p.i - q.i).forEach((l) => { l.sy = l.s.y + l.s.oo; l.s.oo += l.w; });
   [...links].sort((p, q) => mid(p.s) - mid(q.s) || p.i - q.i).forEach((l) => { l.ty = l.d.y + l.d.io; l.d.io += l.w; });
-  const pal = [th.accent, th.accent2, '#c98bd9', '#7fb3ff', '#ff8a65'], colOf = new Map(nodes.map((n, i) => [n.id, n.color || pal[i % pal.length]]));
+  const pal = [th.accent, th.accent2, th.accent3, th.sub, th.text], colOf = new Map(nodes.map((n, i) => [n.id, tc(th, n.color) || pal[i % pal.length]]));
   const colStart = (i) => b.start + i * 0.8;
   let defs = '', o = '';
   links.forEach((l) => {
     const raw = clamp((t - (colStart(l.s.col) + 0.35)) / 1.0); if (raw <= 0) return;
-    const x0 = l.s.x + nodeW, x1 = l.d.x, xm = (x0 + x1) / 2, col = l.color || colOf.get(l.from), w = l.w;
+    const x0 = l.s.x + nodeW, x1 = l.d.x, xm = (x0 + x1) / 2, col = tc(th, l.color) || colOf.get(l.from), w = l.w;
     defs += `<clipPath id="sk${uid}_${l.i}"><rect x="${(x0 - 2).toFixed(1)}" y="${(c.y - 30 * u).toFixed(1)}" width="${((x1 - x0 + 4) * easeInOut(raw)).toFixed(1)}" height="${(c.h + 60 * u).toFixed(1)}"/></clipPath>`;
     o += `<path clip-path="url(#sk${uid}_${l.i})" d="M${x0.toFixed(1)} ${l.sy.toFixed(1)} C${xm.toFixed(1)} ${l.sy.toFixed(1)} ${xm.toFixed(1)} ${l.ty.toFixed(1)} ${x1.toFixed(1)} ${l.ty.toFixed(1)} L${x1.toFixed(1)} ${(l.ty + w).toFixed(1)} C${xm.toFixed(1)} ${(l.ty + w).toFixed(1)} ${xm.toFixed(1)} ${(l.sy + w).toFixed(1)} ${x0.toFixed(1)} ${(l.sy + w).toFixed(1)} Z" fill="${col}" fill-opacity="0.42" stroke="${col}" stroke-opacity="0.6" stroke-width="${(1.2 * u).toFixed(1)}"/>`;
     if (raw >= 1 && (w >= 24 * u || l.label)) o += pillSvg((x0 + x1) / 2, (l.sy + l.ty + w) / 2, l.label || fmt(l.value, b), th, u, 21, col);
@@ -362,7 +362,8 @@ export function drawBlocks(scene, ctx, t) {
   let o = '';
   const a = easeOut(clamp(t / 0.5));
   if (scene.title) {
-    o += tx(96 * u, 118 * u, scene.title, { size: 56 * u, weight: 700, fill: th.text, opacity: a });
+    const T = th.title || { family: FONT, weight: 700, style: 'normal', caps: false, size: 1, spacing: 0 };
+    o += tx(96 * u, 118 * u, T.caps ? scene.title.toUpperCase() : scene.title, { size: 56 * u * T.size, weight: T.weight, fill: th.text, opacity: a, family: T.family, style: T.style === 'italic' ? 'italic' : undefined, spacing: T.spacing * u });
     o += `<rect x="${(96 * u).toFixed(1)}" y="${(134 * u).toFixed(1)}" width="${(120 * u * a).toFixed(1)}" height="${(7 * u).toFixed(1)}" rx="${(3.5 * u).toFixed(1)}" fill="${th.accent}"/>`;
     if (scene.subtitle) o += tx(96 * u, 190 * u, scene.subtitle, { size: 30 * u, weight: 400, fill: th.sub, opacity: a });
   }

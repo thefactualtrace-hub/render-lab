@@ -5,11 +5,30 @@
   "title": "Who is involved",
   "subtitle": "Codenames. Each card says exactly what the source establishes",
   "blocks": [
-    { "kind": "entities", "start": 0.4, "stagger": 0.35,
+    {
+      "kind": "entities",
+      "start": 0.4,
+      "stagger": 0.35,
       "cards": [
-        { "name": "Entity A", "role": "Holding company", "status": "Named in the filing", "note": "Registered in Malta" },
-        { "name": "Person B", "role": "Director of Entity A", "status": "Named in the filing" },
-        { "name": "Club C", "role": "Football club", "status": "Denies wrongdoing", "color": "#5fd0c5" } ] }
+        {
+          "name": "Entity A",
+          "role": "Holding company",
+          "status": "Named in the filing",
+          "note": "Registered in Malta"
+        },
+        {
+          "name": "Person B",
+          "role": "Director of Entity A",
+          "status": "Named in the filing"
+        },
+        {
+          "name": "Club C",
+          "role": "Football club",
+          "status": "Denies wrongdoing",
+          "color": "accent2"
+        }
+      ]
+    }
   ],
   "hold_seconds": 2,
   "source_line": "Illustrative. Status text must match your sources."

@@ -14,7 +14,7 @@ import { drawLayer, esc, FONT } from './lib/layers.mjs';
 import { prepare } from './lib/scene.mjs';
 import { drawBlocks } from './lib/blocks.mjs';
 
-const ENGINE_VERSION = '0.6.1';
+const ENGINE_VERSION = '0.7.0';
 const require = createRequire(import.meta.url);
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i < 0 ? def : (args[i + 1]?.startsWith('--') || args[i + 1] === undefined ? true : args[i + 1]); };
@@ -24,6 +24,8 @@ const scenesDir = opt('scenes', 'scenes');
 const outDir = opt('out', 'out');
 const wantStills = args.includes('--stills');
 const lintOnly = args.includes('--lint');
+const previewOnly = args.includes('--preview');
+const themeOverride = opt('theme', null);
 if (!quality[qName]) { console.error(`Unknown quality "${qName}". Use draft or final.`); process.exit(1); }
 const Q = quality[qName];
 
@@ -39,6 +41,9 @@ try {
 const fontDir = path.dirname(require.resolve('@expo-google-fonts/inter/package.json'));
 const fontFiles = ['400Regular', '600SemiBold', '700Bold'].map((w) => path.join(fontDir, w, `Inter_${w}.ttf`)).filter(fs.existsSync);
 const monoDir = path.dirname(require.resolve('@expo-google-fonts/roboto-mono/package.json'));
+const serifDir = path.dirname(require.resolve('@expo-google-fonts/newsreader/package.json'));
+for (const w of ['400Regular', '600SemiBold', '600SemiBold_Italic']) { const f = path.join(serifDir, w, `Newsreader_${w}.ttf`); if (fs.existsSync(f)) fontFiles.push(f); }
+const xb = path.join(fontDir, '800ExtraBold', 'Inter_800ExtraBold.ttf'); if (fs.existsSync(xb)) fontFiles.push(xb);
 for (const w of ['400Regular', '700Bold']) { const f = path.join(monoDir, w, `RobotoMono_${w}.ttf`); if (fs.existsSync(f)) fontFiles.push(f); }
 
 function drawState(scene, state, proj, t, W, H, settled) {
@@ -119,10 +124,18 @@ const rasterise = (svg, W) => new Resvg(svg, { fitTo: { mode: 'width', value: W 
 
 async function renderScene(file) {
   const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (themeOverride) raw.theme = themeOverride;
   const { scene, errors, warnings } = prepare(raw, path.basename(file));
   warnings.forEach((w) => console.log('  warning:', w));
   if (errors.length) { errors.forEach((e) => console.error('  ERROR:', e)); return false; }
   if (lintOnly) { console.log(`  ok  ${scene.id}`); return true; }
+  if (previewOnly) {  // one settled frame, no video: fast look comparison
+    const { w: PW, h: PH } = Q, cam = scene.type === 'map' ? makeCamera(scene.camera, PW, PH) : null, tEnd = scene.motion;
+    const { svg } = scene.type === 'graphic' ? graphicSvg(scene, tEnd, PW, PH, true) : frameSvg(scene, cam, tEnd, PW, PH, true);
+    fs.mkdirSync(path.join(outDir, 'preview'), { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'preview', `${scene.id}.${scene.theme}.png`), rasterise(svg, PW));
+    console.log(`  preview ${scene.id} [${scene.theme}]`); return true;
+  }
 
   const hash = crypto.createHash('sha1').update(JSON.stringify([scene, qName, ENGINE_VERSION])).digest('hex').slice(0, 12);
   const mp4 = path.join(outDir, `${scene.id}.${qName}.mp4`), hashFile = mp4 + '.hash';
@@ -131,12 +144,13 @@ async function renderScene(file) {
   }
   fs.mkdirSync(outDir, { recursive: true });
   const { w: W, h: H, fps } = Q;
+  const theme = themes[scene.theme];
   const camera = scene.type === 'map' ? makeCamera(scene.camera, W, H) : null;
   const n = Math.ceil(scene.motion * fps) + 1;
   const hold = scene.hold_seconds;
   const t0 = Date.now();
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
-    '-vf', `tpad=stop_mode=clone:stop_duration=${hold},vignette=PI/6,noise=alls=${Q.grain}:allf=t,format=yuv420p`,
+    '-vf', `tpad=stop_mode=clone:stop_duration=${hold},vignette=${theme.vignette || 'PI/6'},noise=alls=${Math.max(0, Math.round(Q.grain * (theme.grain ?? 1)))}:allf=t,format=yuv420p`,
     '-c:v', 'libx264', '-preset', Q.preset, '-crf', String(Q.crf), ...Q.rate, '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((res, rej) => { ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg failed ' + c)))); ff.on('error', rej); });
   const stillAt = new Set(wantStills ? [Math.floor(n * 0.25), Math.floor(n * 0.6), n - 1] : []);
