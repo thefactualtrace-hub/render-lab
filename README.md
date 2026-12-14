@@ -23,6 +23,9 @@ Your PC only needs a web browser, 7-Zip and your video editor.
 
 If step 8 fails, open the run, click the red step, copy the red text and paste it into the chat.
 
+## Updating to a newer zip
+Always upload EVERYTHING from the new zip, not only the folders you think changed: `data`, `engine`, `packs`, `recipes`, `scenes`, `tools`, `package.json`, `package-lock.json`, `README.md` and `.gitignore`. Files with the same names replace the old ones. The two `package` files matter most: if they are old, the run fails with "SETUP PROBLEM: package.json is version ... but the engine is version ...". The `.github` folder only changes when Claude says the workflow itself changed.
+
 ## Every chapter
 
 1. Claude gives you scene files (`something.json`). Upload them: **Add file > Upload files**, drop them in the `scenes` folder, **Commit**. Uploading to `scenes/` starts a draft render automatically.

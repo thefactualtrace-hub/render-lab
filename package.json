@@ -1,6 +1,6 @@
 {
   "name": "render-lab",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "type": "module",
   "description": "Lean, GPU-free map and graphics renderer (SVG -> resvg -> FFmpeg)",
