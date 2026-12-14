@@ -14,7 +14,7 @@ import { drawLayer, esc, FONT } from './lib/layers.mjs';
 import { prepare } from './lib/scene.mjs';
 import { drawBlocks } from './lib/blocks.mjs';
 
-const ENGINE_VERSION = '0.6.0';
+const ENGINE_VERSION = '0.6.1';
 const require = createRequire(import.meta.url);
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i < 0 ? def : (args[i + 1]?.startsWith('--') || args[i + 1] === undefined ? true : args[i + 1]); };
@@ -26,6 +26,15 @@ const wantStills = args.includes('--stills');
 const lintOnly = args.includes('--lint');
 if (!quality[qName]) { console.error(`Unknown quality "${qName}". Use draft or final.`); process.exit(1); }
 const Q = quality[qName];
+
+// Guard: a repository whose package.json is older than the engine will miss dependencies. Say so plainly.
+try {
+  const pkgVersion = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+  if (pkgVersion !== ENGINE_VERSION) {
+    console.error(`\nSETUP PROBLEM: package.json is version ${pkgVersion} but the engine is version ${ENGINE_VERSION}.\nUpload package.json and package-lock.json from the latest render-lab.zip (Add file > Upload files, same names replace the old ones), plus the data, packs, engine, scenes, recipes and tools folders.\n`);
+    process.exit(1);
+  }
+} catch (e) { console.error('Could not read package.json in the repository root: ' + e.message); process.exit(1); }
 
 const fontDir = path.dirname(require.resolve('@expo-google-fonts/inter/package.json'));
 const fontFiles = ['400Regular', '600SemiBold', '700Bold'].map((w) => path.join(fontDir, w, `Inter_${w}.ttf`)).filter(fs.existsSync);

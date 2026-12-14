@@ -79,7 +79,7 @@ export function prepare(raw, file = 'scene') {
   if (s.detail !== undefined && !Array.isArray(s.detail)) err('"detail" must be a list of 3-letter country codes, for example ["ZAF", "GBR"]');
   const packs = (Array.isArray(s.detail) ? s.detail : []).map((c) => {
     const p = loadPack(c);
-    if (!p) err(`detail pack "${c}" not found. Available: ${availablePacks().join(', ') || 'none'}. Ask Claude to build a new one.`);
+    if (!p) err(`detail pack "${c}" not found. Available: ${availablePacks().join(', ') || 'none (if you expected some, the packs folder is missing: upload it from the latest render-lab.zip)'}. Ask Claude to build a new one.`);
     return p;
   }).filter(Boolean);
   (s.layers || []).forEach((l, i) => {

@@ -26,6 +26,7 @@ export function stadiums() {
 // "city:Durban", "city:Birmingham,GBR", "stadium:Anfield"
 // -> { lonlat, name, note?, warn? } or { error }
 export function resolveLocation(spec) {
+  if (!fs.existsSync(path.join(DATA_DIR, 'places.json'))) return { error: 'the data folder is missing from the repository (data/places.json). Upload the data folder from the latest render-lab.zip.' };
   const m = /^(city|stadium):\s*(.+)$/i.exec(spec.trim());
   if (!m) return { error: `"${spec}" is not a coordinate. Use [longitude, latitude], "city:Name" or "stadium:Name"` };
   const kind = m[1].toLowerCase(), body = m[2].trim();
